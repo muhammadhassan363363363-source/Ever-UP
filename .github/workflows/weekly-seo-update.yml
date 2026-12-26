@@ -1,0 +1,39 @@
+name: EverUpkeep Weekly Autonomous SEO Updater
+
+on:
+  schedule:
+    # Runs every Monday at 12:00 UTC (6:00 AM Chicago / Illinois time)
+    - cron: '0 12 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-seo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install SEO automation dependencies
+        run: pip install -r seo_automation/requirements.txt
+
+      - name: Run EverUpkeep Weekly SEO Agent
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_MODEL: ${{ secrets.OPENROUTER_MODEL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 seo_automation/auto_seo_updater.py
+
+      - name: Commit and push updated SEO content & sitemap
+        run: |
+          git config user.name "EverUpkeep SEO Bot"
+          git config user.email "seo-bot@everappliance.com"
+          git add *.html sitemap.xml
+          git diff --staged --quiet || (git commit -m "chore(seo): weekly Illinois weather & freshness update" && git push)
