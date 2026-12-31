@@ -24,7 +24,7 @@
   <meta property="og:title" id="og-title" content="24/7 Commercial Refrigeration Repair in Naperville, Schaumburg & Aurora, IL | EverUpkeep" />
   <meta property="og:description" id="og-desc" content="24/7 urgent commercial reach-in cooler, prep table & walk-in refrigeration repair in Naperville, Schaumburg & Aurora, IL. 90-Day Warranty. Call +1 (448) 288-6525." />
   <meta property="og:url" id="og-url" content="https://everupkeep.com/commercial-refrigeration.html" />
-  <meta property="og:image" content="https://everupkeep.com/images/hero-kitchen.jpg" />
+  <meta property="og:image" content="https://everupkeep.com/images/hero-kitchen.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" id="tw-title" content="24/7 Commercial Refrigeration Repair in Naperville, Schaumburg & Aurora, IL | EverUpkeep" />
   <meta name="twitter:description" id="tw-desc" content="24/7 urgent commercial reach-in cooler, prep table & walk-in refrigeration repair in Naperville, Schaumburg & Aurora, IL. 90-Day Warranty. Call +1 (448) 288-6525." />
@@ -40,7 +40,7 @@
       "name": "EverUpkeep",
       "url": "https://everupkeep.com/commercial-refrigeration.html",
       "logo": "https://everupkeep.com/images/logo.png",
-      "image": "https://everupkeep.com/images/hero-kitchen.jpg",
+      "image": "https://everupkeep.com/images/hero-kitchen.webp",
       "telephone": "+1-448-288-6525",
       "areaServed": [
         "Naperville, IL",
@@ -84,11 +84,14 @@
 }
   </script>
 
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preload" as="image" href="images/hero-kitchen.webp" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 
   <style>
     :root {
@@ -659,7 +662,7 @@
       <a href="index.html" id="logo-home-btn" class="ser-logo-section" title="EverUpkeep Home">
         <div class="logo-25-wrap">
           <div class="logo-25-inner">
-            <img id="header-logo-img" src="images/logo.png" alt="EverUpkeep Logo" class="logo-25-img" />
+            <img id="header-logo-img" src="images/logo.png" width="56" height="56" decoding="async" alt="EverUpkeep Logo" class="logo-25-img" />
           </div>
         </div>
         <div class="flex flex-col leading-none">
@@ -763,7 +766,7 @@
           <a href="index.html" id="footer-logo-home-btn" class="ser-logo-section inline-flex items-center gap-3 group">
             <div class="logo-25-wrap">
               <div class="logo-25-inner">
-                <img id="footer-logo-img" src="images/logo.png" alt="EverUpkeep Logo" class="logo-25-img" />
+                <img id="footer-logo-img" src="images/logo.png" width="56" height="56" loading="lazy" decoding="async" alt="EverUpkeep Logo" class="logo-25-img" />
               </div>
             </div>
             <div class="flex flex-col leading-none">
@@ -852,13 +855,13 @@
     // IMAGES & CORE CONSTANTS
     // =========================================================================
     const IMAGES = {
-      heroKitchen: "images/hero-kitchen.jpg",
-      fridgeTech: "images/refrigerator-repair.jpg",
-      laundryTech: "images/laundry-repair.jpg",
-      ovenTech: "images/oven-repair.jpg",
-      dishwasherTech: "images/dishwasher-repair.jpg",
-      toolsParts: "images/diagnostic-tools.jpg",
-      serviceVan: "images/service-van.jpg"
+      heroKitchen: "images/hero-kitchen.webp",
+      fridgeTech: "images/refrigerator-repair.webp",
+      laundryTech: "images/laundry-repair.webp",
+      ovenTech: "images/oven-repair.webp",
+      dishwasherTech: "images/dishwasher-repair.webp",
+      toolsParts: "images/diagnostic-tools.webp",
+      serviceVan: "images/service-van.webp"
     };
 
     const PHONE_TEL = "tel:+14482886525";
@@ -1428,7 +1431,7 @@
               </div>
               <div class="lg:col-span-6">
                 <div class="hover-img-wrap border-2 border-cyan-400/40">
-                  <img src="${img}" alt="EverUpkeep Appliance Repair" class="w-full h-72 sm:h-[420px] object-cover" />
+                  <img src="${img}" alt="EverUpkeep Appliance Repair" fetchpriority="high" decoding="async" class="w-full h-72 sm:h-[420px] object-cover" />
                 </div>
               </div>
             </div>
@@ -1443,7 +1446,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               <div class="lg:col-span-6 relative order-2 lg:order-1">
                 <div class="hover-img-wrap border-2 border-cyan-400/50">
-                  <img src="${img}" alt="${svc.name}" class="w-full h-80 sm:h-[410px] object-cover" />
+                  <img loading="lazy" decoding="async" src="${img}" alt="${svc.name}" class="w-full h-80 sm:h-[410px] object-cover" />
                 </div>
                 <div class="hover-card hidden sm:block absolute -bottom-5 right-5 bg-[#0B1320] px-5 py-3 rounded-2xl border border-cyan-400 shadow-2xl">
                   <p class="text-xs font-extrabold text-cyan-300 uppercase">24/7 Upfront Assessment</p>
@@ -1480,7 +1483,7 @@
               </div>
               <div class="pt-4">
                 <div class="hover-img-wrap border-2 border-cyan-400/45 max-w-4xl mx-auto">
-                  <img src="${img}" alt="${svc.name} Panoramic" class="w-full h-64 sm:h-[360px] object-cover" />
+                  <img loading="lazy" decoding="async" src="${img}" alt="${svc.name} Panoramic" class="w-full h-64 sm:h-[360px] object-cover" />
                 </div>
               </div>
             </div>
@@ -1492,7 +1495,7 @@
       if (styleId === 3) {
         return `
           <section class="relative py-16 sm:py-24 overflow-hidden">
-            <img src="${img}" alt="${svc.name} Background" class="absolute inset-0 w-full h-full object-cover" />
+            <img loading="lazy" decoding="async" src="${img}" alt="${svc.name} Background" class="absolute inset-0 w-full h-full object-cover" />
             <div class="absolute inset-0 bg-gradient-to-r from-[#001424]/95 via-[#002945]/85 to-[#001424]/70"></div>
             <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div class="hover-card max-w-2xl bg-[#001b2e]/85 backdrop-blur-md border-2 border-cyan-400/45 rounded-3xl p-8 sm:p-10 text-white space-y-5">
@@ -1524,8 +1527,8 @@
                 </div>
               </div>
               <div class="lg:col-span-7 grid grid-cols-2 gap-4">
-                <div class="hover-img-wrap border border-cyan-400/40"><img src="${img}" alt="${svc.name}" class="w-full h-64 sm:h-80 object-cover" /></div>
-                <div class="hover-img-wrap border border-cyan-400/40 mt-6"><img src="${svc.gallery[0]}" alt="${svc.name} Tools" class="w-full h-64 sm:h-80 object-cover" /></div>
+                <div class="hover-img-wrap border border-cyan-400/40"><img loading="lazy" decoding="async" src="${img}" alt="${svc.name}" class="w-full h-64 sm:h-80 object-cover" /></div>
+                <div class="hover-img-wrap border border-cyan-400/40 mt-6"><img loading="lazy" decoding="async" src="${svc.gallery[0]}" alt="${svc.name} Tools" class="w-full h-64 sm:h-80 object-cover" /></div>
               </div>
             </div>
           </section>
@@ -1550,7 +1553,7 @@
               </div>
               <div class="lg:col-span-6">
                 <div class="hover-img-wrap border-4 border-[#003B5C]/15">
-                  <img src="${img}" alt="${svc.name}" class="w-full h-80 sm:h-[410px] object-cover" />
+                  <img loading="lazy" decoding="async" src="${img}" alt="${svc.name}" class="w-full h-80 sm:h-[410px] object-cover" />
                 </div>
               </div>
             </div>
@@ -1574,7 +1577,7 @@
               </div>
               <div class="lg:col-span-5">
                 <div class="hover-img-wrap border-2 border-cyan-400/50">
-                  <img src="${img}" alt="${svc.name}" class="w-full h-72 sm:h-80 object-cover" />
+                  <img loading="lazy" decoding="async" src="${img}" alt="${svc.name}" class="w-full h-72 sm:h-80 object-cover" />
                 </div>
               </div>
             </div>
@@ -1614,7 +1617,7 @@
                   <input type="file" id="ai-photo-input" accept="image/*" class="hidden" />
                   <label for="ai-photo-input" class="cursor-pointer block">
                     <div id="ai-preview-wrap" class="hidden relative max-h-40 overflow-hidden rounded-xl mb-2">
-                      <img id="ai-preview-img" src="" alt="Uploaded Appliance Issue" class="w-full h-36 object-cover" />
+                      <img loading="lazy" decoding="async" id="ai-preview-img" src="" alt="Uploaded Appliance Issue" class="w-full h-36 object-cover" />
                       <div id="ai-laser-line" class="ai-laser-bar hidden"></div>
                     </div>
                     <p class="text-xs sm:text-sm font-bold text-sky-200"><i data-lucide="camera" class="w-4 h-4 inline mr-1 text-cyan-400"></i> Click to Upload Appliance Photo for AI Laser-Scan</p>
@@ -1834,7 +1837,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               <div class="lg:col-span-6">
                 <div class="hover-img-wrap border-4 border-sky-100">
-                  <img src="${imgs[0]}" alt="${sName} Precision Diagnostics" class="w-full h-80 sm:h-[390px] object-cover" />
+                  <img loading="lazy" decoding="async" src="${imgs[0]}" alt="${sName} Precision Diagnostics" class="w-full h-80 sm:h-[390px] object-cover" />
                 </div>
               </div>
               <div class="lg:col-span-6 space-y-5">
@@ -1869,8 +1872,8 @@
                 `).join("")}
               </div>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="hover-img-wrap border border-cyan-400/40"><img src="${imgs[1]}" alt="${sName} Tools & Parts" class="w-full h-72 object-cover" /></div>
-                <div class="hover-img-wrap border border-cyan-400/40"><img src="${imgs[2]}" alt="${sName} In-Home Care" class="w-full h-72 object-cover" /></div>
+                <div class="hover-img-wrap border border-cyan-400/40"><img loading="lazy" decoding="async" src="${imgs[1]}" alt="${sName} Tools & Parts" class="w-full h-72 object-cover" /></div>
+                <div class="hover-img-wrap border border-cyan-400/40"><img loading="lazy" decoding="async" src="${imgs[2]}" alt="${sName} In-Home Care" class="w-full h-72 object-cover" /></div>
               </div>
             </div>
           </section>
@@ -1922,8 +1925,8 @@
                   </div>
                 </div>
                 <div class="lg:col-span-5 grid grid-cols-2 gap-4">
-                  <div class="hover-img-wrap"><img src="${imgs[3]}" alt="${sName} Quality Care" class="w-full h-64 object-cover" /></div>
-                  <div class="hover-img-wrap"><img src="${imgs[4]}" alt="${sName} OEM Parts" class="w-full h-64 object-cover" /></div>
+                  <div class="hover-img-wrap"><img loading="lazy" decoding="async" src="${imgs[3]}" alt="${sName} Quality Care" class="w-full h-64 object-cover" /></div>
+                  <div class="hover-img-wrap"><img loading="lazy" decoding="async" src="${imgs[4]}" alt="${sName} OEM Parts" class="w-full h-64 object-cover" /></div>
                 </div>
               </div>
             </div>
@@ -1935,7 +1938,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div class="lg:col-span-5">
                 <div class="hover-img-wrap">
-                  <img src="${imgs[5]}" alt="EverUpkeep Fleet in Illinois" class="w-full h-80 sm:h-[380px] object-cover" />
+                  <img loading="lazy" decoding="async" src="${imgs[5]}" alt="EverUpkeep Fleet in Illinois" class="w-full h-80 sm:h-[380px] object-cover" />
                 </div>
               </div>
               <div class="lg:col-span-7 space-y-4">
