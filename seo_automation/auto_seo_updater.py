@@ -26,7 +26,7 @@ import requests
 IL_LAT = 41.7508
 IL_LON = -88.1535
 DISPATCH_PHONE = "+1 (448) 288-6525"
-SITE_URL = "https://everappliance.com"
+SITE_URL = "https://everupkeep.com"
 START_MARKER = "<!-- AUTO_SEO_ARTICLE_START -->"
 END_MARKER = "<!-- AUTO_SEO_ARTICLE_END -->"
 

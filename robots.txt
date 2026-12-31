@@ -19,4 +19,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://everappliance.com/sitemap.xml
+Sitemap: https://everupkeep.com/sitemap.xml
