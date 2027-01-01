@@ -643,6 +643,14 @@
       .flip-card-front, .flip-card-back { padding: 1.15rem; }
     }
   </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VB553TN48K"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VB553TN48K');
+  </script>
 </head>
 <body class="antialiased selection:bg-sky-200 selection:text-slate-900">
 
@@ -2411,6 +2419,29 @@
         const hashId = window.location.hash.replace(/^#\/?/, "");
         if (hashId && hashId !== currentPageId && (hashId === "home" || SERVICES.some(s => s.id === hashId))) {
           navigateTo(hashId, false);
+        }
+      });
+
+      // GA4 conversion & quick-action click tracking
+      document.addEventListener("click", (e) => {
+        if (typeof window.gtag !== "function") return;
+        const tel = e.target.closest('a[href^="tel:"]');
+        if (tel) {
+          window.gtag("event", "call_now_click", {
+            event_category: "engagement",
+            event_label: tel.id || "call_button",
+            page_path: window.location.pathname
+          });
+        } else if (e.target.closest("#float-btn-ai")) {
+          window.gtag("event", "ai_diagnoser_click", {
+            event_category: "engagement",
+            page_path: window.location.pathname
+          });
+        } else if (e.target.closest("#float-btn-eta")) {
+          window.gtag("event", "check_live_eta_click", {
+            event_category: "engagement",
+            page_path: window.location.pathname
+          });
         }
       });
 
