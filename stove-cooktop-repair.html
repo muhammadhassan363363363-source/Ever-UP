@@ -84,578 +84,33 @@
 }
   </script>
 
-  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="preload" as="image" href="images/hero-kitchen.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="images/hero-kitchen-sm.webp" imagesrcset="images/hero-kitchen-sm.webp 480w, images/hero-kitchen.webp 800w" imagesizes="(max-width: 640px) 480px, 800px" fetchpriority="high" />
+  <link rel="stylesheet" href="assets/site.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-
-  <style>
-    :root {
-      --tw-dark-blue: #003B5C;
-      --tw-light-blue: #00AEEF;
-      --primary-color: #0284c7;
-      --color-deepblue: #0B1320;
-      --color-cyan: #22d3ee;
-      --color-cyan-hover: #67e8f9;
-      --color-border: #1f2937;
-    }
-
-    * { box-sizing: border-box; }
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #f0f9ff;
-      color: #1e293b;
-      overflow-x: hidden;
-    }
-
-    /* ======================================================
-       REFERENCE-MATCHED HEADER (WATERDRO STYLE + EVERUPKEEP)
-       ====================================================== */
-    .ser-navbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid #e2e8f0;
-      box-shadow: 0 4px 20px rgba(0, 59, 92, 0.08);
-    }
-    .ser-nav-container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 1.25rem;
-      height: 80px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-    .ser-logo-section {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      text-decoration: none;
-    }
-    .ser-image-container {
-      width: 48px;
-      height: 48px;
-      border-radius: 9999px;
-      overflow: hidden;
-      background: linear-gradient(135deg, #003B5C, #00AEEF);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 14px rgba(0, 174, 239, 0.35);
-      border: 2px solid #00AEEF;
-      transition: transform 0.3s ease;
-      flex-shrink: 0;
-    }
-    .ser-logo-section:hover .ser-image-container { transform: scale(1.08) rotate(-4deg); }
-    .tw-brand-main { color: #003B5C; font-weight: 900; letter-spacing: -0.02em; }
-    .tw-brand-accent {
-      background: linear-gradient(90deg, #0284c7, #00AEEF);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      font-weight: 900;
-    }
-    
-    /* ======================================================
-       25-COLOR SPECTRUM ANIMATION FOR LOGO & WEBSITE NAME
-       ====================================================== */
-    @keyframes text25Colors {
-      0%   { background-position: 0% 50%; }
-      50%  { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    @keyframes logo25Colors {
-      0%   { filter: hue-rotate(0deg)   saturate(1.35) drop-shadow(0 0 8px #00AEEF); }
-      4%   { filter: hue-rotate(15deg)  saturate(1.35) drop-shadow(0 0 8px #00d4ff); }
-      8%   { filter: hue-rotate(30deg)  saturate(1.35) drop-shadow(0 0 8px #00f5d4); }
-      12%  { filter: hue-rotate(45deg)  saturate(1.35) drop-shadow(0 0 8px #10b981); }
-      16%  { filter: hue-rotate(60deg)  saturate(1.35) drop-shadow(0 0 8px #22c55e); }
-      20%  { filter: hue-rotate(75deg)  saturate(1.35) drop-shadow(0 0 8px #84cc16); }
-      24%  { filter: hue-rotate(90deg)  saturate(1.35) drop-shadow(0 0 8px #eab308); }
-      28%  { filter: hue-rotate(105deg) saturate(1.35) drop-shadow(0 0 8px #facc15); }
-      32%  { filter: hue-rotate(120deg) saturate(1.35) drop-shadow(0 0 8px #f59e0b); }
-      36%  { filter: hue-rotate(135deg) saturate(1.35) drop-shadow(0 0 8px #f97316); }
-      40%  { filter: hue-rotate(150deg) saturate(1.35) drop-shadow(0 0 8px #fb7185); }
-      44%  { filter: hue-rotate(165deg) saturate(1.35) drop-shadow(0 0 8px #ef4444); }
-      48%  { filter: hue-rotate(180deg) saturate(1.35) drop-shadow(0 0 8px #e11d48); }
-      52%  { filter: hue-rotate(195deg) saturate(1.35) drop-shadow(0 0 8px #ec4899); }
-      56%  { filter: hue-rotate(210deg) saturate(1.35) drop-shadow(0 0 8px #f43f5e); }
-      60%  { filter: hue-rotate(225deg) saturate(1.35) drop-shadow(0 0 8px #d946ef); }
-      64%  { filter: hue-rotate(240deg) saturate(1.35) drop-shadow(0 0 8px #c026d3); }
-      68%  { filter: hue-rotate(255deg) saturate(1.35) drop-shadow(0 0 8px #a855f7); }
-      72%  { filter: hue-rotate(270deg) saturate(1.35) drop-shadow(0 0 8px #8b5cf6); }
-      76%  { filter: hue-rotate(285deg) saturate(1.35) drop-shadow(0 0 8px #6366f1); }
-      80%  { filter: hue-rotate(300deg) saturate(1.35) drop-shadow(0 0 8px #3b82f6); }
-      84%  { filter: hue-rotate(315deg) saturate(1.35) drop-shadow(0 0 8px #2563eb); }
-      88%  { filter: hue-rotate(330deg) saturate(1.35) drop-shadow(0 0 8px #0284c7); }
-      92%  { filter: hue-rotate(345deg) saturate(1.35) drop-shadow(0 0 8px #06b6d4); }
-      100% { filter: hue-rotate(360deg) saturate(1.35) drop-shadow(0 0 8px #00AEEF); }
-    }
-
-    .brand-25-text {
-      background-image: linear-gradient(
-        90deg,
-        #003B5C, #0077b6, #00AEEF, #00f2ff, #06b6d4,
-        #14b8a6, #10b981, #22c55e, #84cc16, #eab308,
-        #f59e0b, #f97316, #ef4444, #e11d48, #f43f5e,
-        #ec4899, #d946ef, #c026d3, #a855f7, #8b5cf6,
-        #6366f1, #3b82f6, #2563eb, #0284c7, #003B5C
-      );
-      background-size: 600% 100%;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: text25Colors 8s linear infinite;
-    }
-
-    .logo-25-wrap {
-      width: 56px;
-      height: 56px;
-      border-radius: 14px;
-      padding: 3px;
-      background-image: linear-gradient(
-        90deg,
-        #003B5C, #0077b6, #00AEEF, #00f2ff, #06b6d4,
-        #14b8a6, #10b981, #22c55e, #84cc16, #eab308,
-        #f59e0b, #f97316, #ef4444, #e11d48, #f43f5e,
-        #ec4899, #d946ef, #c026d3, #a855f7, #8b5cf6,
-        #6366f1, #3b82f6, #2563eb, #0284c7, #003B5C
-      );
-      background-size: 600% 100%;
-      animation: text25Colors 8s linear infinite;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 18px rgba(0, 174, 239, 0.35);
-      transition: transform 0.3s ease;
-      flex-shrink: 0;
-    }
-
-    .logo-25-inner {
-      width: 100%;
-      height: 100%;
-      background: #ffffff;
-      border-radius: 11px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      padding: 0;
-    }
-
-    .logo-25-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      animation: logo25Colors 8s linear infinite;
-    }
-
-    .ser-logo-section:hover .logo-25-wrap {
-      transform: scale(1.08) rotate(-3deg);
-    }
-
-    .ser-dropdown {
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(10px);
-      transition: all 0.22s ease;
-    }
-    .ser-dropdown.open {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-    }
-
-    /* ======================================================
-       REFERENCE-MATCHED CURVED FOOTER (DEEP BLUE + WAVE)
-       ====================================================== */
-    .footer-containerfoofon {
-      background-color: var(--color-deepblue);
-      color: #cbd5e1;
-      position: relative;
-      padding-top: 90px;
-      padding-bottom: 36px;
-    }
-    .curve-dividerfoofon {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      overflow: hidden;
-      line-height: 0;
-    }
-    .curve-dividerfoofon svg {
-      position: relative;
-      display: block;
-      width: calc(100% + 1.3px);
-      height: 70px;
-    }
-    .curve-dividerfoofon .shape-fillfoofon {
-      fill: #ffffff;
-    }
-    .fe-footer-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      color: #9ca3af;
-      font-size: 0.875rem;
-      transition: color 0.2s ease, transform 0.2s ease;
-      text-align: left;
-    }
-    .fe-footer-link:hover {
-      color: var(--color-cyan-hover);
-      transform: translateX(4px);
-    }
-
-    /* ======================================================
-       3D MOVING NEON SHADE BUTTONS (ALL BUTTONS)
-       ====================================================== */
-    @keyframes neonFlow {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-    @keyframes neonGlowPulse {
-      0%, 100% {
-        box-shadow: 0 6px 0 #041d33, 0 10px 22px rgba(0, 242, 255, 0.45), 0 0 18px rgba(2, 132, 199, 0.55);
-      }
-      50% {
-        box-shadow: 0 6px 0 #041d33, 0 12px 28px rgba(236, 72, 153, 0.48), 0 0 24px rgba(139, 92, 246, 0.65);
-      }
-    }
-    .btn-3d-neon {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      color: #ffffff;
-      border: 2px solid transparent;
-      border-radius: 14px;
-      padding: 0.8rem 1.55rem;
-      cursor: pointer;
-      text-decoration: none;
-      background-image:
-        linear-gradient(135deg, #003B5C 0%, #026aa7 55%, #004e7a 100%),
-        linear-gradient(90deg, #00f2ff, #0284c7, #a855f7, #ec4899, #10b981, #00f2ff);
-      background-origin: border-box;
-      background-clip: padding-box, border-box;
-      background-size: 100% 100%, 300% 300%;
-      animation: neonFlow 3.5s linear infinite, neonGlowPulse 3.5s ease-in-out infinite;
-      transform: translateY(0);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease, box-shadow 0.22s ease;
-      overflow: hidden;
-      z-index: 1;
-      user-select: none;
-    }
-    .btn-3d-neon::after {
-      content: "";
-      position: absolute;
-      top: -50%;
-      left: -75%;
-      width: 50%;
-      height: 200%;
-      background: linear-gradient(115deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.44) 50%, rgba(255,255,255,0) 100%);
-      transform: skewX(-25deg);
-      transition: left 0.55s ease;
-      pointer-events: none;
-    }
-    .btn-3d-neon:hover {
-      transform: translateY(-4px) scale(1.03);
-      filter: brightness(1.12);
-      box-shadow: 0 10px 0 #031526, 0 18px 34px rgba(0, 242, 255, 0.65), 0 0 32px rgba(236, 72, 153, 0.65) !important;
-    }
-    .btn-3d-neon:hover::after { left: 135%; }
-    .btn-3d-neon:active {
-      transform: translateY(3px) scale(0.98);
-      box-shadow: 0 2px 0 #031526, 0 5px 14px rgba(0, 242, 255, 0.5) !important;
-    }
-    .btn-3d-neon-alt {
-      background-image:
-        linear-gradient(135deg, #0f766e 0%, #0284c7 55%, #4338ca 100%),
-        linear-gradient(90deg, #38bdf8, #f472b6, #facc15, #2dd4bf, #38bdf8);
-      background-origin: border-box;
-      background-clip: padding-box, border-box;
-      background-size: 100% 100%, 300% 300%;
-    }
-    .btn-3d-sm {
-      padding: 0.55rem 1.15rem;
-      font-size: 0.875rem;
-      border-radius: 11px;
-    }
-
-    /* ======================================================
-       HOVER EFFECTS, 3D FLIP CARDS, 90-DAY WARRANTY & AI LASER
-       ====================================================== */
-    .hover-card {
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
-    }
-    .hover-card:hover {
-      transform: translateY(-7px);
-      box-shadow: 0 22px 42px -14px rgba(0, 59, 92, 0.25), 0 0 0 2px rgba(2, 132, 199, 0.4);
-      border-color: #0284C7;
-    }
-    .hover-row-slide {
-      transition: transform 0.26s ease, box-shadow 0.26s ease, border-color 0.26s ease;
-    }
-    .hover-row-slide:hover {
-      transform: translateX(8px);
-      border-color: #0284C7;
-      box-shadow: 0 14px 28px -12px rgba(2, 132, 199, 0.28);
-    }
-    .hover-img-wrap {
-      overflow: hidden;
-      border-radius: 1.5rem;
-      position: relative;
-      box-shadow: 0 20px 45px -16px rgba(0, 35, 58, 0.35);
-      transition: transform 0.35s ease, box-shadow 0.35s ease;
-    }
-    .hover-img-wrap:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 26px 54px -14px rgba(2, 132, 199, 0.45), 0 0 0 2px rgba(0, 242, 255, 0.5);
-    }
-    .hover-img-wrap img { transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
-    .hover-img-wrap:hover img { transform: scale(1.07); }
-
-    .flip-card { perspective: 1200px; height: 295px; cursor: pointer; }
-    .flip-card-inner {
-      position: relative; width: 100%; height: 100%;
-      transition: transform 0.72s cubic-bezier(0.23, 1, 0.32, 1);
-      transform-style: preserve-3d;
-    }
-    .flip-card:hover .flip-card-inner, .flip-card.is-flipped .flip-card-inner { transform: rotateY(180deg); }
-    .flip-card-front, .flip-card-back {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      -webkit-backface-visibility: hidden; backface-visibility: hidden;
-      border-radius: 1.35rem; padding: 1.5rem;
-      display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .flip-card-front {
-      background: #ffffff; border: 1.5px solid #bae6fd;
-      box-shadow: 0 14px 30px -12px rgba(0, 59, 92, 0.18);
-    }
-    .flip-card-back {
-      background: linear-gradient(145deg, #001f36 0%, #003B5C 55%, #0284C7 100%);
-      color: #ffffff; transform: rotateY(180deg);
-      border: 2px solid #00f2ff;
-    }
-
-    .warranty-90-card {
-      background: #ffffff;
-      border-radius: 24px;
-      padding: 2rem;
-      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.09);
-      border: 1.5px solid #e2e8f0;
-      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-    }
-    .warranty-90-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 26px 50px rgba(21, 101, 216, 0.22);
-      border-color: #38bdf8;
-    }
-    .warranty-90-icon {
-      width: 64px; height: 64px; border-radius: 16px;
-      background: #1565D8;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 10px 22px rgba(21, 101, 216, 0.3);
-      transition: transform 0.3s ease;
-    }
-    .warranty-90-card:hover .warranty-90-icon { transform: scale(1.08) rotate(-5deg); }
-
-    /* AI Photo Laser Scan Animation (Inspired by Reference AI Hub) */
-    @keyframes laserSweep {
-      0% { top: 0%; opacity: 0.9; }
-      50% { top: 92%; opacity: 1; }
-      100% { top: 0%; opacity: 0.9; }
-    }
-    .ai-laser-bar {
-      position: absolute; left: 0; right: 0; height: 3px;
-      background: linear-gradient(90deg, transparent, #00f2ff, #ec4899, transparent);
-      box-shadow: 0 0 16px #00f2ff;
-      animation: laserSweep 1.3s ease-in-out infinite;
-    }
-    .brand-pill { transition: all 0.25s ease; }
-    .brand-pill:hover, .brand-pill.active-brand {
-      transform: translateY(-4px) scale(1.04);
-      background: linear-gradient(135deg, #003B5C, #0284C7);
-      color: #ffffff;
-      border-color: #00f2ff;
-    }
-    .faq-item { transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease; }
-    .faq-item:hover { border-color: #0284C7; transform: translateX(4px); box-shadow: 0 10px 24px -10px rgba(2,132,199,0.24); }
-
-    /* ======================================================
-       MOBILE NAVBAR DRAWER (REFERENCE PILL-CARD STYLE)
-       ====================================================== */
-    .mob-hamburger-btn {
-      width: 46px;
-      height: 44px;
-      border-radius: 12px;
-      background: #003B5C;
-      border: 2px solid #00B4D8;
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(0, 59, 92, 0.22);
-      transition: transform 0.2s ease, background 0.2s ease;
-      cursor: pointer;
-    }
-    .mob-hamburger-btn:active { transform: scale(0.95); }
-    .mob-nav-card {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.875rem 1.05rem;
-      border-radius: 14px;
-      background: #EEF6FC;
-      border: 1.5px solid #BFDBFE;
-      color: #0f172a;
-      font-weight: 800;
-      font-size: 0.98rem;
-      text-align: left;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-    .mob-nav-card:hover, .mob-nav-card:active {
-      background: #E0F2FE;
-      border-color: #38BDF8;
-    }
-    .mob-caret {
-      width: 0;
-      height: 0;
-      border-left: 5px solid transparent;
-      border-right: 5px solid transparent;
-      border-top: 6px solid #0284C7;
-      transition: transform 0.22s ease;
-      flex-shrink: 0;
-    }
-    .mob-caret.open { transform: rotate(180deg); }
-
-    /* ======================================================
-       FIXED RIGHT-SIDE STACKED 3D 25-COLOR FLOATING BUTTONS
-       ====================================================== */
-    @keyframes float25Colors {
-      0%   { background-position: 0% 50%; }
-      50%  { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-    @keyframes float3DGlow {
-      0%, 100% { box-shadow: 0 5px 0 rgba(10, 20, 42, 0.85), 0 10px 24px rgba(0, 174, 239, 0.45), inset 0 1px 1px rgba(255,255,255,0.5); }
-      33%      { box-shadow: 0 5px 0 rgba(10, 20, 42, 0.85), 0 12px 26px rgba(236, 72, 153, 0.5), inset 0 1px 1px rgba(255,255,255,0.55); }
-      66%      { box-shadow: 0 5px 0 rgba(10, 20, 42, 0.85), 0 12px 26px rgba(16, 185, 129, 0.5), inset 0 1px 1px rgba(255,255,255,0.55); }
-    }
-    .floating-dock {
-      position: fixed;
-      right: 1rem;
-      bottom: max(1rem, env(safe-area-inset-bottom));
-      z-index: 60;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 0.65rem;
-      pointer-events: none;
-    }
-    .dock-btn {
-      pointer-events: auto;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0.72rem 1.25rem;
-      border-radius: 9999px;
-      font-weight: 800;
-      font-size: 0.85rem;
-      line-height: 1.1;
-      letter-spacing: 0.01em;
-      color: #ffffff;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
-      white-space: nowrap;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1.5px solid rgba(255, 255, 255, 0.42);
-      background-size: 900% 100%;
-      transition: transform 0.16s ease, filter 0.16s ease;
-    }
-    .dock-btn:hover {
-      transform: translateY(-2px) scale(1.03);
-      filter: brightness(1.08);
-    }
-    .dock-btn:active {
-      transform: translateY(3px) scale(0.98);
-    }
-    /* Button 1 (AI Diagnoser): 25-Color Spectrum */
-    .dock-btn-ai {
-      background-image: linear-gradient(
-        90deg,
-        #003B5C, #0077b6, #00AEEF, #00d4ff, #06b6d4,
-        #14b8a6, #10b981, #22c55e, #65a30d, #ca8a04,
-        #d97706, #ea580c, #dc2626, #e11d48, #f43f5e,
-        #db2777, #c026d3, #9333ea, #7c3aed, #6366f1,
-        #4f46e5, #2563eb, #0284c7, #0891b2, #003B5C
-      );
-      animation: float25Colors 9s linear infinite, float3DGlow 4.5s ease-in-out infinite;
-    }
-    /* Button 2 (Check Live ETA): 25-Color Spectrum (Offset Phase) */
-    .dock-btn-eta {
-      background-image: linear-gradient(
-        90deg,
-        #0f766e, #10b981, #22c55e, #65a30d, #ca8a04,
-        #d97706, #ea580c, #dc2626, #e11d48, #f43f5e,
-        #db2777, #c026d3, #9333ea, #7c3aed, #6366f1,
-        #4f46e5, #2563eb, #0284c7, #00AEEF, #00d4ff,
-        #06b6d4, #0891b2, #0077b6, #003B5C, #0f766e
-      );
-      animation: float25Colors 9.5s linear infinite -3s, float3DGlow 4.5s ease-in-out infinite -1.5s;
-    }
-    /* Button 3 (Call Now): 25-Color Spectrum (Offset Phase) */
-    .dock-btn-call {
-      background-image: linear-gradient(
-        90deg,
-        #ea580c, #dc2626, #e11d48, #f43f5e, #db2777,
-        #c026d3, #9333ea, #7c3aed, #6366f1, #4f46e5,
-        #2563eb, #0284c7, #00AEEF, #00d4ff, #06b6d4,
-        #14b8a6, #10b981, #22c55e, #65a30d, #ca8a04,
-        #d97706, #f59e0b, #f97316, #ef4444, #ea580c
-      );
-      animation: float25Colors 8.5s linear infinite -6s, float3DGlow 4.5s ease-in-out infinite -3s;
-    }
-
-    /* ======================================================
-       COMPLETE RESPONSIVE POLISH (320px TO DESKTOP)
-       ====================================================== */
-    html, body { max-width: 100%; overflow-x: clip; }
-    .footer-containerfoofon { padding-bottom: 4.5rem !important; }
-    .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
-    @media (max-width: 640px) {
-      .ser-nav-container { height: 70px; padding: 0 0.9rem; }
-      .logo-25-wrap { width: 46px; height: 46px; border-radius: 12px; }
-      .logo-25-inner { border-radius: 9px; }
-      .floating-dock { right: 0.7rem; bottom: max(0.75rem, env(safe-area-inset-bottom)); gap: 0.55rem; }
-      .dock-btn { font-size: 0.76rem; padding: 0.6rem 1rem; gap: 0.4rem; }
-      .dock-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
-      .warranty-90-card { padding: 1.35rem; }
-      .flip-card-front, .flip-card-back { padding: 1.15rem; }
-    }
-  </style>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VB553TN48K"></script>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" /></noscript>
+  <script defer src="assets/icons.min.js"></script>
+  <!-- Google tag (gtag.js) — non-blocking LCP-safe loader -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-VB553TN48K');
+    (function(){
+      var loaded = false;
+      function loadGA(){
+        if(loaded) return; loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-VB553TN48K';
+        document.head.appendChild(s);
+      }
+      window.addEventListener('load', function(){ setTimeout(loadGA, 800); });
+      ['pointerdown','keydown','scroll'].forEach(function(ev){
+        window.addEventListener(ev, loadGA, {once:true, passive:true});
+      });
+    })();
   </script>
 </head>
 <body class="antialiased selection:bg-sky-200 selection:text-slate-900">
@@ -670,7 +125,7 @@
       <a href="index.html" id="logo-home-btn" class="ser-logo-section" title="EverUpkeep Home">
         <div class="logo-25-wrap">
           <div class="logo-25-inner">
-            <img id="header-logo-img" src="images/logo.png" width="56" height="56" decoding="async" alt="EverUpkeep Logo" class="logo-25-img" />
+            <img id="header-logo-img" src="images/logo.webp" width="56" height="56" decoding="async" alt="EverUpkeep Logo" class="logo-25-img" />
           </div>
         </div>
         <div class="flex flex-col leading-none">
@@ -678,8 +133,8 @@
         </div>
       </a>
 
-      <!-- DESKTOP MENU (MATCHES REFERENCE NAV LINKS + NO "(16)") -->
-      <div class="hidden lg:flex items-center gap-7">
+      <!-- DESKTOP MENU -->
+      <div class="hidden lg:flex items-center gap-6">
         <a href="index.html" data-nav="home" class="text-sm font-bold text-slate-700 hover:text-[#0284C7] transition">Home</a>
 
         <div class="relative" id="services-menu-wrapper">
@@ -692,9 +147,20 @@
           </div>
         </div>
 
-        <a href="#sec-ai-hub" class="text-sm font-bold text-slate-700 hover:text-[#0284C7] transition">AI Diagnoser</a>
-        <a href="#sec-reviews" class="text-sm font-bold text-slate-700 hover:text-[#0284C7] transition">Trusted Reviews</a>
-        <a href="#sec-areas" class="text-sm font-bold text-slate-700 hover:text-[#0284C7] transition">Service Areas</a>
+        <div class="relative" id="areas-menu-wrapper">
+          <button type="button" id="areas-dropdown-btn" aria-expanded="false" class="inline-flex items-center gap-1.5 text-sm font-bold text-slate-700 hover:text-[#0284C7] transition py-2">
+            <span>Service Areas</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 transition-transform" id="areas-chevron"></i>
+          </button>
+          <div id="areas-dropdown-panel" class="ser-dropdown-sm absolute left-0 mt-2 w-[240px] bg-white rounded-2xl shadow-2xl border border-slate-200 p-2.5 space-y-1 z-50">
+            <a href="naperville-appliance-repair.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-sky-50 text-sm font-bold text-[#003B5C] hover:text-[#0284C7] transition"><i data-lucide="map-pin" class="w-4 h-4 text-[#0284C7] shrink-0"></i><span>Naperville, IL</span></a>
+            <a href="schaumburg-appliance-repair.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-sky-50 text-sm font-bold text-[#003B5C] hover:text-[#0284C7] transition"><i data-lucide="map-pin" class="w-4 h-4 text-[#0284C7] shrink-0"></i><span>Schaumburg, IL</span></a>
+            <a href="aurora-appliance-repair.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-sky-50 text-sm font-bold text-[#003B5C] hover:text-[#0284C7] transition"><i data-lucide="map-pin" class="w-4 h-4 text-[#0284C7] shrink-0"></i><span>Aurora, IL</span></a>
+          </div>
+        </div>
+
+        <a href="about.html" class="text-sm font-bold text-slate-700 hover:text-[#0284C7] transition">About Us</a>
+        <a href="contact.html" class="text-sm font-bold text-slate-700 hover:text-[#0284C7] transition">Contact</a>
 
         <!-- CALL NOW BUTTON #1 OF 4 -->
         <a href="tel:+14482886525" class="btn-3d-neon btn-3d-sm">
@@ -714,9 +180,9 @@
     <!-- MOBILE DRAWER (REFERENCE PILL-CARD STYLE) -->
     <div id="mobile-menu-panel" class="hidden lg:hidden bg-white border-t border-sky-100 max-h-[82vh] overflow-y-auto shadow-2xl">
       <div class="px-4 py-4 space-y-2.5">
-        <button type="button" id="mobile-home-btn" class="mob-nav-card">
+        <a href="index.html" id="mobile-home-btn" class="mob-nav-card">
           <span>Home</span>
-        </button>
+        </a>
 
         <div>
           <button type="button" id="mobile-services-toggle" aria-expanded="false" class="mob-nav-card">
@@ -734,17 +200,25 @@
             <span id="mobile-areas-caret" class="mob-caret" aria-hidden="true"></span>
           </button>
           <div id="mobile-areas-accordion" class="hidden mt-2 grid grid-cols-1 sm:grid-cols-3 gap-1.5 pl-1 pr-1">
-            <button type="button" data-mobile-area="naperville" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200 text-left text-xs font-bold text-[#003B5C]">
+            <a href="naperville-appliance-repair.html" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200 text-left text-xs font-bold text-[#003B5C]">
               <i data-lucide="map-pin" class="w-4 h-4 text-[#0284C7] shrink-0"></i><span>Naperville, IL</span>
-            </button>
-            <button type="button" data-mobile-area="schaumburg" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200 text-left text-xs font-bold text-[#003B5C]">
+            </a>
+            <a href="schaumburg-appliance-repair.html" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200 text-left text-xs font-bold text-[#003B5C]">
               <i data-lucide="map-pin" class="w-4 h-4 text-[#0284C7] shrink-0"></i><span>Schaumburg, IL</span>
-            </button>
-            <button type="button" data-mobile-area="aurora" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200 text-left text-xs font-bold text-[#003B5C]">
+            </a>
+            <a href="aurora-appliance-repair.html" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200 text-left text-xs font-bold text-[#003B5C]">
               <i data-lucide="map-pin" class="w-4 h-4 text-[#0284C7] shrink-0"></i><span>Aurora, IL</span>
-            </button>
+            </a>
           </div>
         </div>
+
+        <a href="about.html" class="mob-nav-card">
+          <span>About Us</span>
+        </a>
+
+        <a href="contact.html" class="mob-nav-card">
+          <span>Contact Us</span>
+        </a>
 
         <a href="tel:+14482886525" class="btn-3d-neon w-full !py-3.5 !rounded-2xl text-base font-black uppercase tracking-wider mt-1">
           <i data-lucide="phone-call" class="w-5 h-5"></i>
@@ -774,7 +248,7 @@
           <a href="index.html" id="footer-logo-home-btn" class="ser-logo-section inline-flex items-center gap-3 group">
             <div class="logo-25-wrap">
               <div class="logo-25-inner">
-                <img id="footer-logo-img" src="images/logo.png" width="56" height="56" loading="lazy" decoding="async" alt="EverUpkeep Logo" class="logo-25-img" />
+                <img id="footer-logo-img" src="images/logo.webp" width="56" height="56" loading="lazy" decoding="async" alt="EverUpkeep Logo" class="logo-25-img" />
               </div>
             </div>
             <div class="flex flex-col leading-none">
@@ -797,11 +271,12 @@
         <div>
           <h3 class="text-white font-extrabold text-sm uppercase tracking-wider mb-4">Quick Links</h3>
           <ul class="space-y-2.5">
-            <li><button type="button" data-go-page="home" class="fe-footer-link"><i data-lucide="chevron-right" class="w-4 h-4 text-cyan-400"></i> Home</button></li>
-            <li><a href="#sec-warranty" class="fe-footer-link"><i data-lucide="chevron-right" class="w-4 h-4 text-cyan-400"></i> 90-Day Warranty</a></li>
-            <li><a href="#sec-ai-hub" class="fe-footer-link"><i data-lucide="chevron-right" class="w-4 h-4 text-cyan-400"></i> AI Appliance Diagnoser</a></li>
-            <li><a href="#sec-reviews" class="fe-footer-link"><i data-lucide="chevron-right" class="w-4 h-4 text-cyan-400"></i> Trusted Reviews</a></li>
-            <li><a href="#sec-faq" class="fe-footer-link"><i data-lucide="chevron-right" class="w-4 h-4 text-cyan-400"></i> Frequently Asked Questions</a></li>
+            <li><a href="index.html" class="fe-footer-link"><i data-lucide="chevron-right" class="w-4 h-4 text-cyan-400"></i> Home</a></li>
+            <li><a href="about.html" class="fe-footer-link"><i data-lucide="chevron-right" class="w-4 h-4 text-cyan-400"></i> About Us</a></li>
+            <li><a href="contact.html" class="fe-footer-link"><i data-lucide="chevron-right" class="w-4 h-4 text-cyan-400"></i> Contact Us</a></li>
+            <li><a href="index.html#sec-warranty" class="fe-footer-link"><i data-lucide="chevron-right" class="w-4 h-4 text-cyan-400"></i> 90-Day Warranty</a></li>
+            <li><a href="index.html#sec-ai-hub" class="fe-footer-link"><i data-lucide="chevron-right" class="w-4 h-4 text-cyan-400"></i> AI Appliance Diagnoser</a></li>
+            <li><a href="index.html#sec-faq" class="fe-footer-link"><i data-lucide="chevron-right" class="w-4 h-4 text-cyan-400"></i> Frequently Asked Questions</a></li>
           </ul>
         </div>
 
@@ -815,9 +290,9 @@
         <div class="space-y-4">
           <h3 class="text-white font-extrabold text-sm uppercase tracking-wider">Service Areas</h3>
           <ul class="space-y-2.5 text-sm">
-            <li class="flex items-center gap-2 text-slate-300"><i data-lucide="map-pin" class="w-4 h-4 text-cyan-400"></i> 1. Naperville, IL</li>
-            <li class="flex items-center gap-2 text-slate-300"><i data-lucide="map-pin" class="w-4 h-4 text-cyan-400"></i> 2. Schaumburg, IL</li>
-            <li class="flex items-center gap-2 text-slate-300"><i data-lucide="map-pin" class="w-4 h-4 text-cyan-400"></i> 3. Aurora, IL</li>
+            <li><a href="naperville-appliance-repair.html" class="fe-footer-link"><i data-lucide="map-pin" class="w-4 h-4 text-cyan-400"></i> 1. Naperville, IL</a></li>
+            <li><a href="schaumburg-appliance-repair.html" class="fe-footer-link"><i data-lucide="map-pin" class="w-4 h-4 text-cyan-400"></i> 2. Schaumburg, IL</a></li>
+            <li><a href="aurora-appliance-repair.html" class="fe-footer-link"><i data-lucide="map-pin" class="w-4 h-4 text-cyan-400"></i> 3. Aurora, IL</a></li>
           </ul>
           <div class="pt-3 border-t border-slate-800 space-y-1 text-sm">
             <p class="text-slate-400">Direct Phone: <strong class="text-white">+1 (448) 288-6525</strong></p>
@@ -1439,7 +914,7 @@
               </div>
               <div class="lg:col-span-6">
                 <div class="hover-img-wrap border-2 border-cyan-400/40">
-                  <img src="${img}" alt="EverUpkeep Appliance Repair" fetchpriority="high" decoding="async" class="w-full h-72 sm:h-[420px] object-cover" />
+                  <img src="${img}" srcset="images/hero-kitchen-sm.webp 480w, images/hero-kitchen.webp 800w" sizes="(max-width: 640px) 480px, 800px" width="800" height="450" alt="EverUpkeep Appliance Repair" fetchpriority="high" decoding="async" class="w-full h-72 sm:h-[420px] object-cover" />
                 </div>
               </div>
             </div>
@@ -1454,7 +929,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               <div class="lg:col-span-6 relative order-2 lg:order-1">
                 <div class="hover-img-wrap border-2 border-cyan-400/50">
-                  <img loading="lazy" decoding="async" src="${img}" alt="${svc.name}" class="w-full h-80 sm:h-[410px] object-cover" />
+                  <img loading="lazy" decoding="async" width="720" height="540" src="${img}" alt="${svc.name}" class="w-full h-80 sm:h-[410px] object-cover" />
                 </div>
                 <div class="hover-card hidden sm:block absolute -bottom-5 right-5 bg-[#0B1320] px-5 py-3 rounded-2xl border border-cyan-400 shadow-2xl">
                   <p class="text-xs font-extrabold text-cyan-300 uppercase">24/7 Upfront Assessment</p>
@@ -1491,7 +966,7 @@
               </div>
               <div class="pt-4">
                 <div class="hover-img-wrap border-2 border-cyan-400/45 max-w-4xl mx-auto">
-                  <img loading="lazy" decoding="async" src="${img}" alt="${svc.name} Panoramic" class="w-full h-64 sm:h-[360px] object-cover" />
+                  <img loading="lazy" decoding="async" width="720" height="540" src="${img}" alt="${svc.name} Panoramic" class="w-full h-64 sm:h-[360px] object-cover" />
                 </div>
               </div>
             </div>
@@ -1503,7 +978,7 @@
       if (styleId === 3) {
         return `
           <section class="relative py-16 sm:py-24 overflow-hidden">
-            <img loading="lazy" decoding="async" src="${img}" alt="${svc.name} Background" class="absolute inset-0 w-full h-full object-cover" />
+            <img loading="lazy" decoding="async" width="720" height="540" src="${img}" alt="${svc.name} Background" class="absolute inset-0 w-full h-full object-cover" />
             <div class="absolute inset-0 bg-gradient-to-r from-[#001424]/95 via-[#002945]/85 to-[#001424]/70"></div>
             <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div class="hover-card max-w-2xl bg-[#001b2e]/85 backdrop-blur-md border-2 border-cyan-400/45 rounded-3xl p-8 sm:p-10 text-white space-y-5">
@@ -1535,8 +1010,8 @@
                 </div>
               </div>
               <div class="lg:col-span-7 grid grid-cols-2 gap-4">
-                <div class="hover-img-wrap border border-cyan-400/40"><img loading="lazy" decoding="async" src="${img}" alt="${svc.name}" class="w-full h-64 sm:h-80 object-cover" /></div>
-                <div class="hover-img-wrap border border-cyan-400/40 mt-6"><img loading="lazy" decoding="async" src="${svc.gallery[0]}" alt="${svc.name} Tools" class="w-full h-64 sm:h-80 object-cover" /></div>
+                <div class="hover-img-wrap border border-cyan-400/40"><img loading="lazy" decoding="async" width="720" height="540" src="${img}" alt="${svc.name}" class="w-full h-64 sm:h-80 object-cover" /></div>
+                <div class="hover-img-wrap border border-cyan-400/40 mt-6"><img loading="lazy" decoding="async" width="720" height="540" src="${svc.gallery[0]}" alt="${svc.name} Tools" class="w-full h-64 sm:h-80 object-cover" /></div>
               </div>
             </div>
           </section>
@@ -1561,7 +1036,7 @@
               </div>
               <div class="lg:col-span-6">
                 <div class="hover-img-wrap border-4 border-[#003B5C]/15">
-                  <img loading="lazy" decoding="async" src="${img}" alt="${svc.name}" class="w-full h-80 sm:h-[410px] object-cover" />
+                  <img loading="lazy" decoding="async" width="720" height="540" src="${img}" alt="${svc.name}" class="w-full h-80 sm:h-[410px] object-cover" />
                 </div>
               </div>
             </div>
@@ -1585,7 +1060,7 @@
               </div>
               <div class="lg:col-span-5">
                 <div class="hover-img-wrap border-2 border-cyan-400/50">
-                  <img loading="lazy" decoding="async" src="${img}" alt="${svc.name}" class="w-full h-72 sm:h-80 object-cover" />
+                  <img loading="lazy" decoding="async" width="720" height="540" src="${img}" alt="${svc.name}" class="w-full h-72 sm:h-80 object-cover" />
                 </div>
               </div>
             </div>
@@ -1845,7 +1320,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               <div class="lg:col-span-6">
                 <div class="hover-img-wrap border-4 border-sky-100">
-                  <img loading="lazy" decoding="async" src="${imgs[0]}" alt="${sName} Precision Diagnostics" class="w-full h-80 sm:h-[390px] object-cover" />
+                  <img loading="lazy" decoding="async" width="720" height="540" src="${imgs[0]}" alt="${sName} Precision Diagnostics" class="w-full h-80 sm:h-[390px] object-cover" />
                 </div>
               </div>
               <div class="lg:col-span-6 space-y-5">
@@ -1880,8 +1355,8 @@
                 `).join("")}
               </div>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="hover-img-wrap border border-cyan-400/40"><img loading="lazy" decoding="async" src="${imgs[1]}" alt="${sName} Tools & Parts" class="w-full h-72 object-cover" /></div>
-                <div class="hover-img-wrap border border-cyan-400/40"><img loading="lazy" decoding="async" src="${imgs[2]}" alt="${sName} In-Home Care" class="w-full h-72 object-cover" /></div>
+                <div class="hover-img-wrap border border-cyan-400/40"><img loading="lazy" decoding="async" width="720" height="540" src="${imgs[1]}" alt="${sName} Tools & Parts" class="w-full h-72 object-cover" /></div>
+                <div class="hover-img-wrap border border-cyan-400/40"><img loading="lazy" decoding="async" width="720" height="540" src="${imgs[2]}" alt="${sName} In-Home Care" class="w-full h-72 object-cover" /></div>
               </div>
             </div>
           </section>
@@ -1933,8 +1408,8 @@
                   </div>
                 </div>
                 <div class="lg:col-span-5 grid grid-cols-2 gap-4">
-                  <div class="hover-img-wrap"><img loading="lazy" decoding="async" src="${imgs[3]}" alt="${sName} Quality Care" class="w-full h-64 object-cover" /></div>
-                  <div class="hover-img-wrap"><img loading="lazy" decoding="async" src="${imgs[4]}" alt="${sName} OEM Parts" class="w-full h-64 object-cover" /></div>
+                  <div class="hover-img-wrap"><img loading="lazy" decoding="async" width="720" height="540" src="${imgs[3]}" alt="${sName} Quality Care" class="w-full h-64 object-cover" /></div>
+                  <div class="hover-img-wrap"><img loading="lazy" decoding="async" width="720" height="540" src="${imgs[4]}" alt="${sName} OEM Parts" class="w-full h-64 object-cover" /></div>
                 </div>
               </div>
             </div>
@@ -1946,7 +1421,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div class="lg:col-span-5">
                 <div class="hover-img-wrap">
-                  <img loading="lazy" decoding="async" src="${imgs[5]}" alt="EverUpkeep Fleet in Illinois" class="w-full h-80 sm:h-[380px] object-cover" />
+                  <img loading="lazy" decoding="async" width="720" height="540" src="${imgs[5]}" alt="EverUpkeep Fleet in Illinois" class="w-full h-80 sm:h-[380px] object-cover" />
                 </div>
               </div>
               <div class="lg:col-span-7 space-y-4">
